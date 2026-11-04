@@ -52,12 +52,12 @@ const Header = () => {
             <span className="pulsing_dot"></span>
             <span>Available for work</span>
           </div>
-          <h4 className="greeting">Welcome to my Portfolio</h4>
+          <h4 className="greeting">Welcome to my portfolio</h4>
           <h1 className="name">
             I am <span className="highlight">{text}</span>
             <span className="typewriter_cursor">|</span>
           </h1>
-          <h3 className="role">Aspiring UI/UX Designer & Mobile Developer</h3>
+          <h3 className="role">Aspiring UI/UX Designer & Full Stack Mobile Developer</h3>
           <p>
             Hello! I am a passionate 4th-year Information Technology student at PHINMA-University of Pangasinan. Explore my portfolio and discover how I create meaningful digital experiences.
           </p>
