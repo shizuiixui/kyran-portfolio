@@ -4,20 +4,16 @@ const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('portfolio-theme');
-    if (savedTheme) {
+    const savedTheme = localStorage.getItem('portfolio-theme-v2');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
       return savedTheme;
     }
-    // Check user's system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
+    localStorage.setItem('portfolio-theme-v2', theme);
   }, [theme]);
 
   const toggleTheme = () => {

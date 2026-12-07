@@ -1,30 +1,27 @@
 import { useRef, useState, useEffect } from "react";
 import { FaEnvelope, FaLinkedin, FaGithub, FaDribbble } from "react-icons/fa";
-import { 
-  IoPaperPlaneOutline, 
-  IoCheckmarkCircle, 
-  IoAlertCircle, 
+import {
+  IoPaperPlaneOutline,
+  IoCheckmarkCircle,
+  IoAlertCircle,
   IoInformationCircle,
   IoCopyOutline,
-  IoCheckmarkDoneOutline
+  IoCheckmarkDoneOutline,
 } from "react-icons/io5";
-import Cards from "../../components/Cards";
 import "./contact.css";
 
 const Contact = () => {
   const formRef = useRef();
   const nameInputRef = useRef();
-  const [status, setStatus] = useState("idle"); // "idle" | "sending" | "success" | "error" | "unconfigured"
+  const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [copied, setCopied] = useState(false);
 
   const accessKey = process.env.REACT_APP_WEB3FORMS_ACCESS_KEY;
 
-  // Listen for Smart Auto-Focus trigger event (e.g. from "Hire Me" button)
   useEffect(() => {
     const handleAutoFocus = () => {
       if (nameInputRef.current) {
-        // Wait for smooth scroll arrival before triggering focus & pulse
         setTimeout(() => {
           nameInputRef.current.focus();
           nameInputRef.current.classList.add("input_pulse_highlight");
@@ -36,22 +33,20 @@ const Contact = () => {
     };
 
     window.addEventListener("focus-contact-form", handleAutoFocus);
-    return () => window.removeEventListener("focus-contact-form", handleAutoFocus);
+    return () =>
+      window.removeEventListener("focus-contact-form", handleAutoFocus);
   }, []);
 
   const handleCopyEmail = (e) => {
     e.preventDefault();
     navigator.clipboard.writeText("kyjosafat02@gmail.com");
     setCopied(true);
-    setTimeout(() => {
-      setCopied(false);
-    }, 2500);
+    setTimeout(() => setCopied(false), 2500);
   };
 
   const handleSendEmail = async (e) => {
     e.preventDefault();
 
-    // Check if user has set their access key in .env
     if (!accessKey) {
       setStatus("unconfigured");
       return;
@@ -76,175 +71,217 @@ const Contact = () => {
       if (data.success) {
         setStatus("success");
         formRef.current.reset();
-
-        // Automatically reset status back to idle after 6 seconds
-        setTimeout(() => {
-          setStatus("idle");
-        }, 6000);
+        setTimeout(() => setStatus("idle"), 6000);
       } else {
         setStatus("error");
-        setErrorMessage(data.message || "Failed to send message. Please try again.");
+        setErrorMessage(
+          data.message || "Failed to send message. Please try again."
+        );
       }
     } catch (error) {
       console.error("Web3Forms submission error:", error);
       setStatus("error");
-      setErrorMessage("Network error. Please email directly or try again later.");
+      setErrorMessage(
+        "Network error. Please email directly or try again later."
+      );
     }
   };
 
   return (
-    <section id="contact">
-      <div className="contact_header fade-up">
-        <h2>Contact Me</h2>
-        <p>
-          I’m always open to new opportunities, or collaborations.
-          Feel free to reach out through any of the channels below.
-        </p>
-      </div>
+    <section id="contact" className="contact_section">
+      <div className="container">
+        <div className="contact_banner fade-up">
+          <div className="contact_banner_copy">
+            <div className="section_eyebrow">04 / Contact</div>
+            <h2 className="contact_poster_title">
+              LET&apos;S WORK
+              <br />
+              <span>TOGETHER.</span>
+            </h2>
+            <p className="contact_lead">
+              Open to internships, freelance mobile &amp; UI/UX projects, and
+              product collaborations. Drop a message or copy my email directly.
+            </p>
+          </div>
 
-      <div className="container contact_container fade-up">
-        <div className="contact_options">
-          {/* Email option with 1-Click Copy & Floating Tooltip */}
-          <Cards className="contact_option email_option">
-            <FaEnvelope className="contact_icon" />
-            <h4>Email</h4>
-            <button 
+          <div className="contact_quick_actions">
+            <button
               type="button"
-              className="copy_email_btn" 
+              className="btn solid"
               onClick={handleCopyEmail}
-              title="Click to copy email address"
               aria-label="Copy email address"
             >
-              <span className="email_text">kyjosafat02@gmail.com</span>
-              {copied ? (
-                <IoCheckmarkDoneOutline className="copy_icon copied" />
+              {copied ? <IoCheckmarkDoneOutline /> : <IoCopyOutline />}
+              <span>{copied ? "Email Copied" : "kyjosafat02@gmail.com"}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="contact_grid fade-up">
+          <div className="contact_channels">
+            <div className="channel_card">
+              <span className="channel_icon">
+                <FaEnvelope />
+              </span>
+              <div className="channel_info">
+                <span className="channel_label">Email</span>
+                <button
+                  type="button"
+                  className="channel_link_btn"
+                  onClick={handleCopyEmail}
+                >
+                  kyjosafat02@gmail.com
+                </button>
+              </div>
+            </div>
+
+            <a
+              className="channel_card"
+              href="https://www.linkedin.com/in/kyran-gabriel-josafat-37a1432a1/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="channel_icon">
+                <FaLinkedin />
+              </span>
+              <div className="channel_info">
+                <span className="channel_label">LinkedIn</span>
+                <span className="channel_value">
+                  linkedin.com/in/kyran-josafat
+                </span>
+              </div>
+            </a>
+
+            <a
+              className="channel_card"
+              href="https://github.com/shizuiixui"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="channel_icon">
+                <FaGithub />
+              </span>
+              <div className="channel_info">
+                <span className="channel_label">GitHub</span>
+                <span className="channel_value">github.com/shizuiixui</span>
+              </div>
+            </a>
+
+            <a
+              className="channel_card"
+              href="https://dribbble.com/shizuii"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="channel_icon">
+                <FaDribbble />
+              </span>
+              <div className="channel_info">
+                <span className="channel_label">Dribbble</span>
+                <span className="channel_value">dribbble.com/shizuii</span>
+              </div>
+            </a>
+          </div>
+
+          <form ref={formRef} onSubmit={handleSendEmail} className="contact_form">
+            <div className="form_row">
+              <div className="form_group">
+                <label htmlFor="contact-name-input">Name</label>
+                <input
+                  ref={nameInputRef}
+                  id="contact-name-input"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  disabled={status === "sending"}
+                />
+              </div>
+
+              <div className="form_group">
+                <label htmlFor="contact-email-input">Email</label>
+                <input
+                  id="contact-email-input"
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                  disabled={status === "sending"}
+                />
+              </div>
+            </div>
+
+            <div className="form_group">
+              <label htmlFor="contact-message-input">Message</label>
+              <textarea
+                id="contact-message-input"
+                name="message"
+                rows="5"
+                placeholder="Tell me about your project or role..."
+                required
+                disabled={status === "sending"}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className={`btn primary contact_submit ${
+                status === "sending" ? "loading" : ""
+              }`}
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? (
+                <>
+                  <span className="spinner" />
+                  <span>Sending...</span>
+                </>
+              ) : status === "success" ? (
+                <>
+                  <IoCheckmarkCircle />
+                  <span>Message Sent</span>
+                </>
               ) : (
-                <IoCopyOutline className="copy_icon" />
+                <>
+                  <IoPaperPlaneOutline />
+                  <span>Send Message</span>
+                </>
               )}
             </button>
 
-            {/* Floating Tooltip Bubble */}
-            {copied && (
-              <div className="copy_tooltip" role="status">
-                ✓ Copied to clipboard!
+            {status === "success" && (
+              <div className="contact_status_banner success" role="alert">
+                <IoCheckmarkCircle className="status_banner_icon" />
+                <div>
+                  <strong>Message sent successfully.</strong>
+                  <p>Thanks for reaching out — I&apos;ll get back to you soon.</p>
+                </div>
               </div>
             )}
-          </Cards>
 
-          <Cards className="contact_option">
-            <FaLinkedin className="contact_icon" />
-            <h4>LinkedIn</h4>
-            <a href="https://www.linkedin.com/in/kyran-gabriel-josafat-37a1432a1/" target="_blank" rel="noreferrer">
-              linkedin.com/in/kyran-josafat
-            </a>
-          </Cards>
+            {status === "error" && (
+              <div className="contact_status_banner error" role="alert">
+                <IoAlertCircle className="status_banner_icon" />
+                <div>
+                  <strong>Something went wrong.</strong>
+                  <p>{errorMessage}</p>
+                </div>
+              </div>
+            )}
 
-          <Cards className="contact_option">
-            <FaGithub className="contact_icon" />
-            <h4>GitHub</h4>
-            <a href="https://github.com/shizuiixui" target="_blank" rel="noreferrer">
-              github.com/shizuiixui
-            </a>
-          </Cards>
-
-          <Cards className="contact_option">
-            <FaDribbble className="contact_icon" />
-            <h4>Dribbble</h4>
-            <a href="https://dribbble.com/shizuii" target="_blank" rel="noreferrer">
-              dribbble.com/shizuii
-            </a>
-          </Cards>
+            {status === "unconfigured" && (
+              <div className="contact_status_banner info" role="alert">
+                <IoInformationCircle className="status_banner_icon" />
+                <div>
+                  <strong>Web3Forms Key Not Found</strong>
+                  <p>
+                    Ensure <code>REACT_APP_WEB3FORMS_ACCESS_KEY</code> is set in{" "}
+                    <code>.env</code> and restart the dev server.
+                  </p>
+                </div>
+              </div>
+            )}
+          </form>
         </div>
-
-        <form ref={formRef} onSubmit={handleSendEmail} className="contact_form">
-          <div className="form_group">
-            <input 
-              ref={nameInputRef}
-              id="contact-name-input"
-              type="text" 
-              name="name" 
-              placeholder="Your Name" 
-              required 
-              disabled={status === "sending"}
-            />
-          </div>
-
-          <div className="form_group">
-            <input 
-              type="email" 
-              name="email" 
-              placeholder="Your Email" 
-              required 
-              disabled={status === "sending"}
-            />
-          </div>
-
-          <div className="form_group">
-            <textarea 
-              name="message" 
-              rows="6" 
-              placeholder="Your Message" 
-              required
-              disabled={status === "sending"}
-            ></textarea>
-          </div>
-
-          <button 
-            type="submit" 
-            className={`btn contact_btn ${status === "sending" ? "loading" : ""}`}
-            disabled={status === "sending"}
-          >
-            {status === "sending" ? (
-              <>
-                <span className="spinner"></span>
-                <span>Sending Message...</span>
-              </>
-            ) : status === "success" ? (
-              <>
-                <IoCheckmarkCircle className="btn_icon" />
-                <span>Message Sent!</span>
-              </>
-            ) : (
-              <>
-                <IoPaperPlaneOutline className="btn_icon" />
-                <span>Send Message</span>
-              </>
-            )}
-          </button>
-
-          {/* Feedback Status Banners */}
-          {status === "success" && (
-            <div className="contact_status_banner success" role="alert">
-              <IoCheckmarkCircle className="status_banner_icon" />
-              <div>
-                <strong>Message sent successfully!</strong>
-                <p>Thank you for reaching out. I’ll get back to you as soon as possible.</p>
-              </div>
-            </div>
-          )}
-
-          {status === "error" && (
-            <div className="contact_status_banner error" role="alert">
-              <IoAlertCircle className="status_banner_icon" />
-              <div>
-                <strong>Oops! Something went wrong.</strong>
-                <p>{errorMessage}</p>
-              </div>
-            </div>
-          )}
-
-          {status === "unconfigured" && (
-            <div className="contact_status_banner info" role="alert">
-              <IoInformationCircle className="status_banner_icon" />
-              <div>
-                <strong>Web3Forms Key Not Found</strong>
-                <p>
-                  Please ensure <code>REACT_APP_WEB3FORMS_ACCESS_KEY</code> is set in your <code>.env</code> file and restart the dev server.
-                </p>
-              </div>
-            </div>
-          )}
-        </form>
       </div>
     </section>
   );

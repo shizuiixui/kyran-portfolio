@@ -1,17 +1,48 @@
-import { useState, useEffect } from 'react';
-import './portfolio.css';
-import data from './data';
-import Cards from "../../components/Cards";
-import { IoClose, IoExpandOutline } from "react-icons/io5";
+import { useState, useEffect, useCallback } from "react";
+import "./portfolio.css";
+import data from "./data";
+import {
+  IoClose,
+  IoExpandOutline,
+  IoDownloadOutline,
+  IoOpenOutline,
+  IoChevronBack,
+  IoChevronForward,
+} from "react-icons/io5";
+
+const getProjectCategory = (item) => item.category || "mobile";
 
 const Portfolio = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [filter, setFilter] = useState("all");
+  const [selectedIndex, setSelectedIndex] = useState(null);
+
+  const filteredProjects = data.filter((item) => {
+    if (filter === "all") return true;
+    return getProjectCategory(item) === filter;
+  });
+
+  const selectedProject =
+    selectedIndex !== null ? filteredProjects[selectedIndex] : null;
+
+  const showPrev = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null
+        ? null
+        : (prev - 1 + filteredProjects.length) % filteredProjects.length
+    );
+  }, [filteredProjects.length]);
+
+  const showNext = useCallback(() => {
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev + 1) % filteredProjects.length
+    );
+  }, [filteredProjects.length]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setSelectedProject(null);
-      }
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
     };
 
     if (selectedProject) {
@@ -25,163 +56,229 @@ const Portfolio = () => {
       document.body.style.overflow = "unset";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProject, showPrev, showNext]);
 
   return (
-    <section id="portfolio">
-      <div className="portfolio_header fade-up">
-        <h2>My Projects</h2>
-        <p>
-          Here are some of the projects I’ve worked on — showcasing my experience in development, design, and collaboration.
-        </p>
-      </div>
+    <section id="portfolio" className="work_section">
+      <div className="container">
+        <div className="work_header fade-up">
+          <div>
+            <div className="section_eyebrow">01 / Selected Work</div>
+            <h2>Shipped Projects.</h2>
+          </div>
 
-      <div className="container projects_container portrait fade-up">
-        {data.slice(0, 5).map((item) => (
-          <Cards key={item.id} className="project_card">
-            <div 
-              className="project_image"
-              onClick={() => setSelectedProject(item)}
-              title="Click to zoom preview"
+          <div className="work_filters" role="tablist" aria-label="Filter projects">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "all"}
+              className={`work_filter_btn ${filter === "all" ? "active" : ""}`}
+              onClick={() => setFilter("all")}
             >
-              <img src={item.image} alt={item.title} />
-              <div className="project_image_overlay">
-                <IoExpandOutline className="overlay_icon" />
-                <span className="overlay_text">Preview Design</span>
-              </div>
-            </div>
-            <div className="project_details">
-              <h3>{item.title}</h3>
-              {item.skills && (
-                <div className="project_pills">
-                  {item.skills.map((skill, index) => (
-                    <span key={index} className="project_pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <p className="project_description">{item.description}</p>
-              <div className="project_meta">
-                <p><strong>Role:</strong> {item.role}</p>
-                <p><strong>Date:</strong> {item.date}</p>
-              </div>
-              
-              {item.apkLink && (
-                <div className="project_links">
-                  <a 
-                    href={item.apkLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    download 
-                    className="btn primary"
-                  >
-                    Download APK
-                  </a>
-                </div>
-              )}
-            </div>
-          </Cards>
-        ))}
-      </div>
+              All ({data.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "mobile"}
+              className={`work_filter_btn ${filter === "mobile" ? "active" : ""}`}
+              onClick={() => setFilter("mobile")}
+            >
+              Mobile
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={filter === "web"}
+              className={`work_filter_btn ${filter === "web" ? "active" : ""}`}
+              onClick={() => setFilter("web")}
+            >
+              Web
+            </button>
+          </div>
+        </div>
 
-      <div className="container projects_container landscape fade-up">
-        {data.slice(5).map((item) => (
-          <Cards key={item.id} className="project_card landscape_card">
-            <div className="landscape_content">
-              <div 
-                className="project_image landscape_image"
-                onClick={() => setSelectedProject(item)}
-                title="Click to zoom preview"
-              >
-                <img src={item.image} alt={item.title} />
-                <div className="project_image_overlay">
-                  <IoExpandOutline className="overlay_icon" />
-                  <span className="overlay_text">Preview Design</span>
+        <div className="work_grid">
+          {filteredProjects.map((item, idx) => {
+            const isWeb = getProjectCategory(item) === "web";
+            return (
+              <article key={item.id} className="work_card fade-up">
+                <div
+                  className={`work_stage ${isWeb ? "stage_web" : "stage_mobile"}`}
+                  onClick={() => setSelectedIndex(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedIndex(idx);
+                    }
+                  }}
+                  title="Click to preview design"
+                >
+                  <div className={`work_frame ${isWeb ? "frame_browser" : "frame_device"}`}>
+                    {isWeb ? (
+                      <div className="browser_bar" aria-hidden="true">
+                        <span className="dot_red" />
+                        <span className="dot_yellow" />
+                        <span className="dot_neutral" />
+                      </div>
+                    ) : (
+                      <div className="device_notch" aria-hidden="true" />
+                    )}
+                    <div className="work_img_box">
+                      <img src={item.image} alt={item.title} loading="lazy" />
+                    </div>
+                  </div>
+
+                  <div className="work_stage_overlay">
+                    <IoExpandOutline />
+                    <span>Preview</span>
+                  </div>
                 </div>
-              </div>
-              <div className="project_details">
-                <h3>{item.title}</h3>
-                {item.skills && (
-                  <div className="project_pills">
-                    {item.skills.map((skill, index) => (
-                      <span key={index} className="project_pill">
-                        {skill}
+
+                <div className="work_body">
+                  <div className="work_top_row">
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p className="work_meta">
+                        {item.role} &mdash; {item.date}
+                      </p>
+                    </div>
+                    {item.liveLink ? (
+                      <a
+                        href={item.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="work_apk_badge"
+                        title="Open live site"
+                      >
+                        <span>Live</span>
+                        <IoOpenOutline />
+                      </a>
+                    ) : item.apkLink ? (
+                      <a
+                        href={item.apkLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        download
+                        className="work_apk_badge"
+                        title="Download APK"
+                      >
+                        <IoDownloadOutline />
+                        <span>APK</span>
+                      </a>
+                    ) : (
+                      <span className="work_type_badge">
+                        {isWeb ? "Web" : "App"}
                       </span>
-                    ))}
+                    )}
                   </div>
-                )}
-                <p className="project_description">{item.description}</p>
-                <div className="project_meta">
-                  <p><strong>Role:</strong> {item.role}</p>
-                  <p><strong>Date:</strong> {item.date}</p>
+
+                  <p className="work_desc">{item.description}</p>
+
+                  {item.skills && (
+                    <div className="work_pills">
+                      {item.skills.map((skill, idx) => (
+                        <span key={idx} className="work_pill">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                {item.apkLink && (
-                  <div className="project_links">
-                    <a 
-                      href={item.apkLink} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      download 
-                      className="btn primary"
-                    >
-                      Download APK
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-          </Cards>
-        ))}
+              </article>
+            );
+          })}
+        </div>
       </div>
 
-      {/* LIGHTBOX MODAL */}
+      {/* Lightbox Preview Modal with Keyboard & Button Navigation */}
       {selectedProject && (
-        <div 
-          className="lightbox_backdrop" 
-          onClick={() => setSelectedProject(null)}
+        <div
+          className="lightbox_backdrop"
+          onClick={() => setSelectedIndex(null)}
           role="dialog"
           aria-modal="true"
+          aria-label={`${selectedProject.title} preview`}
         >
           <div className="lightbox_card" onClick={(e) => e.stopPropagation()}>
             <div className="lightbox_header">
               <div>
                 <h3>{selectedProject.title}</h3>
-                <p className="lightbox_subtitle">{selectedProject.role}</p>
+                <p className="lightbox_subtitle">
+                  {selectedProject.role} &middot; {selectedProject.date}
+                </p>
               </div>
-              <button 
-                className="lightbox_close_btn" 
-                onClick={() => setSelectedProject(null)}
-                aria-label="Close preview"
-                title="Close preview"
-              >
-                <IoClose />
-              </button>
+              <div className="lightbox_actions">
+                <span className="lightbox_counter">
+                  {selectedIndex + 1} / {filteredProjects.length}
+                </span>
+                <button
+                  type="button"
+                  className="lightbox_nav_btn"
+                  onClick={showPrev}
+                  aria-label="Previous project"
+                  title="Previous (Left arrow)"
+                >
+                  <IoChevronBack />
+                </button>
+                <button
+                  type="button"
+                  className="lightbox_nav_btn"
+                  onClick={showNext}
+                  aria-label="Next project"
+                  title="Next (Right arrow)"
+                >
+                  <IoChevronForward />
+                </button>
+                <button
+                  type="button"
+                  className="lightbox_close_btn"
+                  onClick={() => setSelectedIndex(null)}
+                  aria-label="Close preview"
+                  title="Close (Esc)"
+                >
+                  <IoClose />
+                </button>
+              </div>
             </div>
 
             <div className="lightbox_image_container">
               <img src={selectedProject.image} alt={selectedProject.title} />
             </div>
 
+            <p className="lightbox_desc">{selectedProject.description}</p>
+
             <div className="lightbox_footer">
-              {selectedProject.skills && (
-                <div className="project_pills">
-                  {selectedProject.skills.map((skill, index) => (
-                    <span key={index} className="project_pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {selectedProject.apkLink && (
-                <a 
-                  href={selectedProject.apkLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  download 
+              <div className="work_pills">
+                {selectedProject.skills?.map((skill, idx) => (
+                  <span key={idx} className="work_pill">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+              {selectedProject.liveLink && (
+                <a
+                  href={selectedProject.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn primary"
                 >
-                  Download APK
+                  <span>Visit Live Site</span>
+                  <IoOpenOutline />
+                </a>
+              )}
+              {selectedProject.apkLink && (
+                <a
+                  href={selectedProject.apkLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="btn primary"
+                >
+                  <IoDownloadOutline />
+                  <span>Download APK</span>
                 </a>
               )}
             </div>

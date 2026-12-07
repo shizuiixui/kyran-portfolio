@@ -7,11 +7,7 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 400);
     };
 
     window.addEventListener("scroll", toggleVisibility, { passive: true });
@@ -21,20 +17,20 @@ const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.dispatchEvent(
+      new CustomEvent("lenis-scroll-to", { detail: { target: 0 } })
+    );
   };
 
   return (
     <button
-      className={`scroll_to_top ${isVisible ? "show" : ""}`}
+      type="button"
+      className={`scroll_to_top ${isVisible ? "visible" : ""}`}
       onClick={scrollToTop}
       aria-label="Scroll to top"
-      title="Scroll to top"
+      title="Back to top"
     >
-      <FaArrowUp className="scroll_to_top_icon" />
+      <FaArrowUp />
     </button>
   );
 };

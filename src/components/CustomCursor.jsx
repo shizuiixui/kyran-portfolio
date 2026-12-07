@@ -2,93 +2,75 @@ import { useEffect, useState, useRef } from "react";
 import "./customCursor.css";
 
 const CustomCursor = () => {
+  const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
 
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
-
-  const mousePos = useRef({ x: -100, y: -100 });
-  const ringPos = useRef({ x: -100, y: -100 });
-  const animFrameId = useRef(null);
+  const cursorRef = useRef(null);
 
   useEffect(() => {
-    // Only activate for devices with a fine pointer (mice / trackpads)
     const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
     if (isTouchDevice) return;
 
-    const onMouseMove = (e) => {
-      mousePos.current = { x: e.clientX, y: e.clientY };
-      if (!isVisible) setIsVisible(true);
+    document.documentElement.classList.add("has-studio-cursor");
 
-      // Instantly position the inner precision dot
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    const onMouseMove = (e) => {
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
+      setIsVisible(true);
+    };
+
+    const onMouseOver = (e) => {
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      setIsHovered(
+        !!target.closest(
+          "a, button, input, textarea, [data-draggable], .work_card, .work_stage, [role='button']"
+        )
+      );
     };
 
     const onMouseDown = () => setIsClicked(true);
     const onMouseUp = () => setIsClicked(false);
-
     const onMouseLeave = () => setIsVisible(false);
-    const onMouseEnter = () => setIsVisible(true);
-
-    // Smooth animation loop for the trailing outer ring
-    const renderLoop = () => {
-      // Smooth spring interpolation (lerp)
-      const ease = 0.18;
-      ringPos.current.x += (mousePos.current.x - ringPos.current.x) * ease;
-      ringPos.current.y += (mousePos.current.y - ringPos.current.y) * ease;
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) translate(-50%, -50%)`;
-      }
-
-      animFrameId.current = requestAnimationFrame(renderLoop);
-    };
-
-    // Event delegation to detect hovering over clickable elements
-    const handleMouseOver = (e) => {
-      const target = e.target;
-      const isInteractive = target.closest(
-        "a, button, input, textarea, .project_card, .contact_option, .about_card, .skill_card, .project_image, [role='button'], .theme_toggle_btn, .scroll_to_top"
-      );
-      setIsHovered(!!isInteractive);
-    };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseover", onMouseOver, { passive: true });
     window.addEventListener("mousedown", onMouseDown);
     window.addEventListener("mouseup", onMouseUp);
     document.body.addEventListener("mouseleave", onMouseLeave);
-    document.body.addEventListener("mouseenter", onMouseEnter);
-    document.addEventListener("mouseover", handleMouseOver, { passive: true });
-
-    animFrameId.current = requestAnimationFrame(renderLoop);
 
     return () => {
+      document.documentElement.classList.remove("has-studio-cursor");
       window.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseover", onMouseOver);
       window.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mouseup", onMouseUp);
       document.body.removeEventListener("mouseleave", onMouseLeave);
-      document.body.removeEventListener("mouseenter", onMouseEnter);
-      document.removeEventListener("mouseover", handleMouseOver);
-      if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
-  }, [isVisible]);
+  }, []);
 
   return (
     <div
-      className={`custom_cursor_container ${isVisible ? "visible" : "hidden"} ${
+      ref={cursorRef}
+      className={`studio_cursor ${isVisible ? "visible" : ""} ${
         isHovered ? "hovered" : ""
       } ${isClicked ? "clicked" : ""}`}
       aria-hidden="true"
     >
-      {/* Precision Center Dot */}
-      <div ref={dotRef} className="cursor_dot" />
-
-      {/* Fluid Trailing Glow Ring */}
-      <div ref={ringRef} className="cursor_ring" />
+      <div className="multiplayer_tag_cursor">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+          <path
+            d="M2 1.5L7.2 15.8L9.6 9.8L15.6 7.4L2 1.5Z"
+            fill="var(--accent-3)"
+            stroke="var(--bg)"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <span className="multiplayer_pill">You</span>
+      </div>
     </div>
   );
 };
