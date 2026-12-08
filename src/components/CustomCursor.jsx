@@ -60,13 +60,36 @@ const CustomCursor = () => {
       aria-hidden="true"
     >
       <div className="multiplayer_tag_cursor">
-        <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+        <svg
+          className="cursor_plane_svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          {/* Main folded paper plane silhouette (nose tip at top-left click hotspot) */}
           <path
-            d="M2 1.5L7.2 15.8L9.6 9.8L15.6 7.4L2 1.5Z"
-            fill="var(--accent-3)"
+            className="cursor_plane_body"
+            d="M2 2 L22 9.5 L13 13 L9.5 22 Z"
             stroke="var(--bg)"
-            strokeWidth="1.5"
+            strokeWidth="1.6"
             strokeLinejoin="round"
+          />
+          {/* Inner wing fold shadow */}
+          <path
+            d="M2 2 L13 13 L9.5 22 Z"
+            fill="var(--bg)"
+            fillOpacity="0.22"
+          />
+          {/* Center fold crease */}
+          <line
+            x1="2.5"
+            y1="2.5"
+            x2="13"
+            y2="13"
+            stroke="var(--bg)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
           />
         </svg>
         <span className="multiplayer_pill">You</span>
