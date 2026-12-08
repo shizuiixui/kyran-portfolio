@@ -10,6 +10,7 @@ import Footer from "./sections/footer/Footer";
 import ScrollToTop from "./components/ScrollToTop";
 import CustomCursor from "./components/CustomCursor";
 import ScrollPathPlane from "./components/ScrollPathPlane";
+import CelestialBackdrop from "./components/CelestialBackdrop";
 
 const App = () => {
   const pageWrapRef = useRef(null);
@@ -106,6 +107,7 @@ const App = () => {
 
   return (
     <main ref={pageWrapRef} className="page_wrap">
+      <CelestialBackdrop />
       <CustomCursor />
       <ScrollPathPlane containerRef={pageWrapRef} />
       <Navbar />
