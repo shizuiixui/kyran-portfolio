@@ -26,6 +26,29 @@
   opacity: 0.96;
 }
 
+.rocket_flame {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: rocketFlicker 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes rocketFlicker {
+  from {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 0.4;
+    transform: scaleX(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rocket_flame {
+    animation: none;
+  }
+}
+
 @media screen and (max-width: 640px) {
   .scroll_path_svg {
     opacity: 0.55;

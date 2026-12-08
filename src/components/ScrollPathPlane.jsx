@@ -111,20 +111,42 @@ const ScrollPathPlane = ({ containerRef }) => {
         fill="none"
       />
       <g ref={riderRef} className="scroll_path_plane">
+        {/* Flickering exhaust flame */}
         <path
-          d="M14 0 L-10 -8.5 L-5 0 L-10 8.5 Z"
-          fill="var(--path-stroke)"
+          className="rocket_flame"
+          d="M -10 -2.6 L -21 0 L -10 2.6 Z"
+          fill="var(--accent-3)"
+        />
+        {/* Fins */}
+        <path
+          d="M -8 -4.5 L -13 -9.5 L -3.5 -4.5 Z"
+          fill="var(--accent-2)"
+        />
+        <path
+          d="M -8 4.5 L -13 9.5 L -3.5 4.5 Z"
+          fill="var(--accent-2)"
+        />
+        {/* Rocket body */}
+        <path
+          d="M -10 -4.5 L 4 -4.5 C 10 -4.5 14 -2 16 0 C 14 2 10 4.5 4 4.5 L -10 4.5 Z"
+          fill="var(--text)"
           stroke="var(--bg)"
-          strokeWidth="1.5"
+          strokeWidth="1"
           strokeLinejoin="round"
         />
-        <line
-          x1="-5"
-          y1="0"
-          x2="12"
-          y2="0"
+        {/* Nosecone accent */}
+        <path
+          d="M 8 -3.6 C 12 -2.6 14.5 -1.3 16 0 C 14.5 1.3 12 2.6 8 3.6 Z"
+          fill="var(--accent-2)"
+        />
+        {/* Porthole window */}
+        <circle
+          cx="1.5"
+          cy="0"
+          r="2.3"
+          fill="var(--accent-1)"
           stroke="var(--bg)"
-          strokeWidth="1.25"
+          strokeWidth="0.8"
         />
       </g>
     </svg>
