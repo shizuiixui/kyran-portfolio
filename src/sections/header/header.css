@@ -86,8 +86,12 @@
   font-weight: 400;
   text-transform: none;
   letter-spacing: -0.02em;
-  color: var(--muted);
+  color: var(--accent-3);
   padding-right: 0.14em;
+}
+
+[data-theme="light"] .poster_italic {
+  color: #c49212;
 }
 
 .poster_accent {
