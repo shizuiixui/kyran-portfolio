@@ -103,6 +103,46 @@
   transform: translateY(-1px);
 }
 
+.theme_toggle_btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme_toggle_btn:active {
+  transform: scale(0.9);
+}
+
+.theme_icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.45s var(--ease-spring),
+    opacity 0.3s ease;
+}
+
+.theme_toggle_btn.is-dark .theme_icon_sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme_toggle_btn.is-dark .theme_icon_moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.35);
+}
+
+.theme_toggle_btn.is-light .theme_icon_sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.35);
+}
+
+.theme_toggle_btn.is-light .theme_icon_moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
 .nav_cta_pill {
   padding: 0.52rem 1.05rem;
   border-radius: var(--radius-pill);

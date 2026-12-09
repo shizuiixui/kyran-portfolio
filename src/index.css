@@ -80,6 +80,21 @@
   --shadow-lg: 0 20px 44px -16px rgba(16, 21, 38, 0.14);
 }
 
+/* Circular View Transition Theme Reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
 /* Custom Scrollbar */
 html {
   scrollbar-width: thin;

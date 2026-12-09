@@ -118,12 +118,19 @@ const Navbar = () => {
         <div className="nav_controls">
           <button
             type="button"
-            className="nav_icon_btn"
-            onClick={toggleTheme}
+            className={`nav_icon_btn theme_toggle_btn ${
+              isDarkMode ? "is-dark" : "is-light"
+            }`}
+            onClick={(e) => toggleTheme(e)}
             aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             title={isDarkMode ? "Switch to Light Paper" : "Switch to Midnight Cobalt"}
           >
-            {isDarkMode ? <IoSunnyOutline /> : <IoMoonOutline />}
+            <span className="theme_icon theme_icon_sun" aria-hidden="true">
+              <IoSunnyOutline />
+            </span>
+            <span className="theme_icon theme_icon_moon" aria-hidden="true">
+              <IoMoonOutline />
+            </span>
           </button>
 
           <a
