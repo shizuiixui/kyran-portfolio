@@ -58,6 +58,11 @@ const App = () => {
     };
     window.addEventListener("lenis-scroll-to", handleLenisScrollTo);
 
+    const handleLenisStop = () => lenis.stop();
+    const handleLenisStart = () => lenis.start();
+    window.addEventListener("lenis-stop", handleLenisStop);
+    window.addEventListener("lenis-start", handleLenisStart);
+
     // Smooth scroll-triggered reveals with subtle stagger
     const revealEls = () => document.querySelectorAll(".fade-up");
     const observer = new IntersectionObserver(
@@ -99,6 +104,8 @@ const App = () => {
       cancelAnimationFrame(animId);
       document.removeEventListener("click", handleAnchorClick);
       window.removeEventListener("lenis-scroll-to", handleLenisScrollTo);
+      window.removeEventListener("lenis-stop", handleLenisStop);
+      window.removeEventListener("lenis-start", handleLenisStart);
       observer.disconnect();
       mutationObserver.disconnect();
       lenis.destroy();
