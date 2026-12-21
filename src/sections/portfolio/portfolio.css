@@ -205,7 +205,8 @@
 }
 
 .work_apk_badge,
-.work_type_badge {
+.work_type_badge,
+.work_status_badge {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -231,6 +232,14 @@
 .work_type_badge {
   border: 1px solid var(--border);
   color: var(--muted);
+}
+
+.work_status_badge {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  cursor: default;
+  user-select: none;
 }
 
 .work_desc {

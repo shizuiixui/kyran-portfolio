@@ -168,6 +168,13 @@ const Portfolio = () => {
                         <IoDownloadOutline />
                         <span>APK</span>
                       </a>
+                    ) : item.status ? (
+                      <span
+                        className="work_status_badge"
+                        title="Launching soon"
+                      >
+                        {item.status}
+                      </span>
                     ) : (
                       <span className="work_type_badge">
                         {isWeb ? "Web" : "App"}
@@ -281,6 +288,16 @@ const Portfolio = () => {
                   <span>Download APK</span>
                 </a>
               )}
+              {!selectedProject.liveLink &&
+                !selectedProject.apkLink &&
+                selectedProject.status && (
+                  <span
+                    className="work_status_badge"
+                    title="Launching soon"
+                  >
+                    {selectedProject.status}
+                  </span>
+                )}
             </div>
           </div>
         </div>

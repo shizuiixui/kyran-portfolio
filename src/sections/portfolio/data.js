@@ -5,8 +5,31 @@ import AuriSign from "../../assets/AuriSign.jpg";
 import BytesandBites from "../../assets/bytes_bites.jpg";
 import NudgeRX from "../../assets/NudgeRX.jpg";
 import Turno from "../../assets/Turno.png";
+import Larga from "../../assets/Larga.png";
 
 const data = [
+  {
+    id: 8,
+    category: "web",
+    image: Larga,
+    title: "Larga — AI Provincial Commute Forecaster",
+    skills: [
+      "Python",
+      "FastAPI",
+      "LightGBM",
+      "SHAP",
+      "MongoDB Atlas",
+      "GitHub Actions",
+      "React",
+      "Tailwind CSS",
+      "PWA",
+    ],
+    description:
+      "An AI-powered travel-time, crowd, and Victory Liner trip forecaster for Pangasinan ↔ Metro Manila commuters, backed by an automated traffic/weather pipeline and SHAP explanations.",
+    role: "Full-Stack & ML Developer",
+    date: "December 2026",
+    status: "Soon",
+  },
   {
     id: 7,
     category: "web",
