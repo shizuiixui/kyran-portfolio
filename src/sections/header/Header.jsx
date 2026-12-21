@@ -188,7 +188,7 @@ const Header = () => {
                 <path d="M50 2 L58 14 L72 8 L74 22 L89 22 L84 36 L98 43 L87 54 L96 67 L82 72 L84 86 L70 84 L65 98 L53 89 L43 99 L37 86 L23 90 L23 76 L9 74 L16 61 L4 52 L15 42 L8 29 L22 26 L21 12 L35 16 L41 3 Z" />
               </svg>
               <div className="seal_text seal_accent1">
-                <strong>7+</strong>
+                <strong>8+</strong>
                 <span>Apps Built</span>
               </div>
             </div>
